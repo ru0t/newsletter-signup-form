@@ -4,10 +4,11 @@ import iconSuccess from "../assets/images/icon-success.svg";
 type FormProps = {
   isSubmitted: boolean;
   setIsSubmitted: React.Dispatch<React.SetStateAction<boolean>>;
+  email: string;
+  setEmail: React.Dispatch<React.SetStateAction<string>>;
 };
 
-const Form = ({ isSubmitted, setIsSubmitted }: FormProps) => {
-  const [email, setEmail] = useState("");
+const Form = ({ isSubmitted, setIsSubmitted, email, setEmail }: FormProps) => {
   const [isValidEmail, setIsValidEmail] = useState(false);
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
