@@ -1,23 +1,16 @@
+import pageImg from "./assets/images/illustration-sign-up-desktop.svg";
+import Form from "./components/Form";
+
 const App = () => {
-  return <></>;
+  return (
+    <div className="container flex w-[65vw] bg-white justify-between pl-15 pr-5 py-5 items-center rounded-4xl gap-15">
+      <Form />
+      <img src={pageImg} alt="illustration of a sign up" />
+    </div>
+  );
 };
 
 export default App;
-
-// <!-- Sign-up form start -->
-
-// Stay updated!
-
-// Join 60,000+ product managers receiving monthly updates on:
-
-// Product discovery and building what matters
-// Measuring to ensure updates are a success
-// And much more!
-
-// Email address
-// email@company.com
-
-// Subscribe to monthly newsletter
 
 // <!-- Sign-up form end -->
 
