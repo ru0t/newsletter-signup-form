@@ -42,4 +42,10 @@ input {
 
 button {
   background-color: var(--neutral-blue);
+  cursor: pointer;
+  transition: 0.4s background-color ease-in-out;
+
+  &:hover {
+    background-color: hsl(4, 100%, 67%);
+  }
 }

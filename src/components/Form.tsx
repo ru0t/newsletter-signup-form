@@ -2,7 +2,12 @@ import { useState } from "react";
 import iconSuccess from "../assets/images/icon-success.svg";
 
 const Form = () => {
-  const [email, setEmail] = useState("email@company.com");
+  const [email, setEmail] = useState("");
+
+  function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
+    setEmail(e.target.value);
+  }
+
   return (
     <>
       <div>
@@ -32,6 +37,8 @@ const Form = () => {
             type="email"
             value={email}
             className="border px-3 py-3 rounded"
+            onChange={handleChange}
+            placeholder="email@gmail.com"
           />
         </div>
         <button className="w-full text-white text-[14px] py-4 rounded-md">
@@ -43,18 +50,3 @@ const Form = () => {
 };
 
 export default Form;
-
-// <!-- Sign-up form start -->
-
-//
-
-// Join 60,000+ product managers receiving monthly updates on:
-
-// Product discovery and building what matters
-// Measuring to ensure updates are a success
-//
-
-// Email address
-// email@company.com
-
-// Subscribe to monthly newsletter
