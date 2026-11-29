@@ -21,7 +21,6 @@
 :root {
   --primary-red: hsl(4, 100%, 67%);
   --neutral-blue: hsl(234, 29%, 20%);
-  --grey: hsl(0, 0%, 58%);
 }
 
 body {
@@ -36,16 +35,16 @@ body {
   min-height: 100vh;
 }
 
-input {
-  color: var(--grey);
-}
-
 button {
   background-color: var(--neutral-blue);
   cursor: pointer;
   transition: 0.4s background-color ease-in-out;
 
   &:hover {
-    background-color: hsl(4, 100%, 67%);
+    background-color: var(--primary-red);
+  }
+
+  &:active {
+    background-color: hsl(4, 100%, 68%);
   }
 }
