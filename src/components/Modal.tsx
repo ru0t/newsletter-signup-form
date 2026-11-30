@@ -1,11 +1,8 @@
 import iconSuccess from "../assets/images/icon-success.svg";
+import { useSignupContext } from "../SignupContext";
 
-type ModalProps = {
-  email: string;
-  setIsSubmitted: React.Dispatch<React.SetStateAction<boolean>>;
-};
-
-const Modal = ({ email, setIsSubmitted }: ModalProps) => {
+const Modal = () => {
+  const { email, setEmail, setIsSubmitted } = useSignupContext();
   return (
     <div className="my-auto flex min-h-screen w-full max-w-126 flex-col gap-6 bg-white px-6 pt-[18vh] pb-10 sm:min-h-0 sm:w-[calc(100%-3rem)] sm:rounded-4xl sm:px-16 sm:py-16">
       <img src={iconSuccess} alt="" className="w-16" />
@@ -18,7 +15,10 @@ const Modal = ({ email, setIsSubmitted }: ModalProps) => {
         button inside to confirm your subscription.
       </p>
       <button
-        onClick={() => setIsSubmitted(false)}
+        onClick={() => {
+          setIsSubmitted(false);
+          setEmail("");
+        }}
         className="mt-auto rounded-md py-4 text-[14px] text-white sm:mt-0"
       >
         Dismiss message

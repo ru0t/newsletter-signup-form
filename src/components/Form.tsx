@@ -1,18 +1,15 @@
 import { useState } from "react";
 import iconSuccess from "../assets/images/icon-success.svg";
+import { useSignupContext } from "../SignupContext";
 
-type FormProps = {
-  isSubmitted: boolean;
-  setIsSubmitted: React.Dispatch<React.SetStateAction<boolean>>;
-  email: string;
-  setEmail: React.Dispatch<React.SetStateAction<string>>;
-};
-
-const Form = ({ isSubmitted, setIsSubmitted, email, setEmail }: FormProps) => {
+const Form = () => {
+  const { email, setEmail, setIsSubmitted } = useSignupContext();
   const [isValidEmail, setIsValidEmail] = useState(false);
+  const [hasAttemptedSubmit, setHasAttemptedSubmit] = useState(false);
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
     setEmail(e.target.value);
+    setIsValidEmail(validateEmail(e.target.value));
   }
 
   function validateEmail(email: string): boolean {
@@ -21,9 +18,18 @@ const Form = ({ isSubmitted, setIsSubmitted, email, setEmail }: FormProps) => {
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setIsValidEmail(validateEmail(email));
+    setHasAttemptedSubmit(true);
+    const isEmailValid = validateEmail(email);
+    setIsValidEmail(isEmailValid);
+
+    if (!isEmailValid) {
+      return;
+    }
+
     setIsSubmitted(true);
   }
+
+  const showEmailError = hasAttemptedSubmit && !isValidEmail;
 
   return (
     <div className="order-2 w-full p-6 md:p-8 lg:order-1 lg:w-94 lg:shrink-0 lg:p-0">
@@ -54,15 +60,20 @@ const Form = ({ isSubmitted, setIsSubmitted, email, setEmail }: FormProps) => {
             className="mb-2 flex justify-between text-[14px] font-bold"
           >
             Email address
-            {!isValidEmail && isSubmitted && (
-              <span className="text-red-600">Valid email required</span>
+            {showEmailError && (
+              <span id="email-error" className="text-(--primary-red)">
+                Valid email required
+              </span>
             )}
           </label>
           <input
             id="email"
             type="email"
+            required
             value={email}
-            className={`w-full rounded border px-3 py-4 text-[#949494] focus:border-black focus:outline-none ${!isValidEmail && isSubmitted && "border-red-600 bg-red-100 text-red-400"}`}
+            aria-invalid={showEmailError}
+            aria-describedby={showEmailError ? "email-error" : undefined}
+            className={`w-full rounded border px-3 py-4 text-[#949494] focus:border-black focus:outline-none ${showEmailError ? "email-input-error" : ""}`}
             onChange={handleChange}
             placeholder="email@gmail.com"
           />
