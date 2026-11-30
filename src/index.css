@@ -23,6 +23,20 @@
   --neutral-blue: hsl(234, 29%, 20%);
 }
 
+.email-input-error {
+  border-color: var(--primary-red);
+  background-color: hsl(4, 100%, 95%);
+  color: var(--primary-red);
+}
+
+.email-input-error:-webkit-autofill,
+.email-input-error:-webkit-autofill:hover,
+.email-input-error:-webkit-autofill:focus,
+.email-input-error:-webkit-autofill:active {
+  -webkit-text-fill-color: var(--primary-red);
+  -webkit-box-shadow: 0 0 0 1000px hsl(4, 100%, 95%) inset;
+}
+
 body {
   font-family: "Roboto", sans-serif;
   background-color: hsl(235, 18%, 26%);
